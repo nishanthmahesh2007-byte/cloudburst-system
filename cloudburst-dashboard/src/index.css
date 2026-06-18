@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  html {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  body {
+    @apply bg-light-bg text-light-text dark:bg-dark-bg dark:text-dark-text transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 dark:bg-dark-card/70 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-xl rounded-2xl;
+  }
+  
+  .glass-panel {
+    @apply bg-white/50 dark:bg-dark-card/50 backdrop-blur-lg border border-white/20 dark:border-white/10 rounded-3xl;
+  }
+
+  .btn-primary {
+    @apply px-6 py-2 bg-gradient-to-r from-primary to-primary-light text-white rounded-xl font-medium shadow-lg hover:shadow-primary/30 transition-all active:scale-95;
+  }
+  
+  .btn-outline {
+    @apply px-6 py-2 border-2 border-primary text-primary dark:text-primary-light rounded-xl font-medium hover:bg-primary/10 transition-all active:scale-95;
+  }
+  
+  .btn-danger {
+    @apply px-6 py-2 bg-gradient-to-r from-danger to-red-400 text-white rounded-xl font-medium shadow-lg hover:shadow-danger/30 transition-all active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 backdrop-blur-sm;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-600;
+}

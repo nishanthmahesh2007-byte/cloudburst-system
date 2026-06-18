@@ -1,0 +1,13 @@
+{
+  "name": "cloudburst-system",
+  "version": "1.0.0",
+  "description": "Cloudburst Early Warning and Alarm System root script",
+  "scripts": {
+    "start": "concurrently \"npm run start-backend\" \"npm run start-frontend\"",
+    "start-backend": "cd cloudburst-backend && node server.js",
+    "start-frontend": "cd cloudburst-dashboard && npm run dev"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
